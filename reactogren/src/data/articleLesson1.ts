@@ -58,22 +58,33 @@ const LIVE_HTML_TR = `<!DOCTYPE html>
 <html>
 <head>
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; background: #eff6ff; }
-    h1 { color: #1d4ed8; }
-    .card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 300px; }
-    button { background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    #msg { margin-top: 10px; color: #16a34a; font-weight: bold; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; background: #f0f4f8; }
+    .hero-card { 
+      background: white; border-radius: 20px; padding: 40px; 
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+      max-width: 450px; text-align: center; border-top: 8px solid #4f46e5;
+    }
+    h1 { color: #1e293b; margin-top: 0; }
+    p { color: #64748b; font-size: 1.1rem; }
+    .btn-action { 
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9); 
+      color: white; border: none; padding: 12px 24px; 
+      border-radius: 12px; cursor: pointer; font-weight: 700;
+      transition: transform 0.2s;
+    }
+    .btn-action:hover { transform: scale(1.05); }
+    #status { margin-top: 20px; padding: 10px; border-radius: 8px; font-weight: bold; display: none; }
+    .success { background: #dcfce7; color: #15803d; display: block !important; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Merhaba Dünya!</h1>
-    <p>React bileşeni gibi düşün: tekrar kullanılabilir bir kart.</p>
-    <button onclick="document.getElementById('msg').textContent='React öğreniyorum! 🚀'">
-      Beni Tıkla
+  <div class="hero-card">
+    <h1>Modern React Dünyası ⚛️</h1>
+    <p>Bileşen tabanlı düşünmeye hazır mısın? Bu kart aslında bir React bileşenidir.</p>
+    <button class="btn-action" onclick="document.getElementById('status').textContent='Yolculuk Başladı! 🚀'; document.getElementById('status').className='success'">
+      Keşfetmeye Başla
     </button>
-    <div id="msg"></div>
+    <div id="status"></div>
   </div>
 </body>
 </html>`;
@@ -106,43 +117,47 @@ export const articleLesson1TR: ArticleSection[] = [
   {
     type: 'h2',
     id: 'what-is-react',
-    text: 'React Nedir?',
+    text: 'React Nedir? Modern Webin Mimarı',
   },
   {
     type: 'p',
-    text: 'Facebook (Meta) tarafından geliştirilen, kullanıcı arayüzleri oluşturmak için kullanılan bir JavaScript kütüphanesidir. Tek başına bir “framework” değildir; fakat ekosistem (React Router, state kütüphaneleri, test araçları) ile birlikte tam teşekküllü uygulamalar kurulur.',
+    text: 'React, Facebook (Meta) tarafından geliştirilen ve günümüzde web dünyasının standartlarını belirleyen, kullanıcı arayüzleri (UI) oluşturmak için kullanılan bir JavaScript kütüphanesidir. React bir "framework" (çatı) olmaktan ziyade, sadece görünüm (view) katmanına odaklanan bir kütüphanedir. Ancak zengin ekosistemi sayesinde devasa ölçekli uygulamalar geliştirmek için vazgeçilmez bir araçtır.',
   },
   {
     type: 'p',
-    text: 'React’i öğrenirken en çok kazandığın beceri “büyük problemi küçük bileşenlere bölmek” olur. Bir e-ticaret sayfası bile sepet, ürün kartı, filtre ve başlık gibi parçalara ayrılabilir; her parça kendi sorumluluğunu taşır. Bu modülerlik, hem okunabilirliği artırır hem de ekip çalışmasında farklı dosyalarda güvenle ilerlemeni sağlar.',
+    text: 'React’i öğrenirken aslında yeni bir düşünme biçimi kazanırsınız: "Deklaratif Programlama". Siz ekranın neye benzemesi gerektiğini söylersiniz, React ise o görüntüyü oluşturmak için gereken tüm karmaşık işlemleri arka planda sizin yerinize halleder. Bu sayede kodunuz daha okunabilir, bakımı kolay ve hatasız olur.',
   },
   {
     type: 'h2',
-    id: 'why-react',
-    text: 'Neden React?',
+    id: 'core-concepts',
+    text: 'Temel Kavramlar: Bileşenler ve Sanal DOM',
   },
   {
     type: 'p',
-    text: 'React, web uygulamalarını küçük, yeniden kullanılabilir bileşenlere ayırmanı sağlar. Her bileşen kendi durumunu (state) yönetir ve değişiklikler otomatik olarak ekrana yansır. Bu sayede büyük ve karmaşık uygulamalar çok daha düzenli bir şekilde geliştirilebilir. Aynı bileşenleri mobil (React Native) ve masaüstü benzeri ortamlarda da benzer düşünceyle kullanabilirsin.',
+    text: 'React\'in en büyük gücü bileşen tabanlı (component-based) yapısıdır. Bir web sayfasını kocaman bir blok olarak değil, Lego parçaları gibi birleşen küçük bileşenler olarak görürsünüz. Her bileşen kendi sorumluluğunu taşır, kendi verisini yönetir ve diğerlerinden bağımsız olarak geliştirilebilir.',
+  },
+  {
+    type: 'p',
+    text: 'Buna ek olarak Sanal DOM (Virtual DOM) teknolojisi sayesinde React, tarayıcıda sadece değişen kısımları güncelleyerek muazzam bir hız sunar. Tüm sayfayı yenilemek yerine sadece güncellenmesi gereken minik bir parçayı değiştirir.',
   },
   {
     type: 'recap',
-    title: '⚡ Hızlı tekrar',
+    title: '⚡ React\'in Altın Kuralları',
     cards: [
       {
-        emoji: '⚡',
-        title: 'Hızlı',
-        text: 'Virtual DOM sayesinde sadece değişen kısımlar güncellenir.',
-      },
-      {
         emoji: '🧩',
-        title: 'Bileşen tabanlı',
-        text: 'Küçük parçalardan büyük arayüzler oluşturulur.',
+        title: 'Bileşen Odaklı',
+        text: 'Arayüzü bağımsız, tekrar kullanılabilir parçalara bölün.',
       },
       {
-        emoji: '🔁',
-        title: 'Yeniden kullanılabilir',
-        text: 'Bir kez yaz, her yerde kullan.',
+        emoji: '⚖️',
+        title: 'Deklaratif',
+        text: '"Nasıl" yapılacağını değil, sonucun "ne" olacağını tarif edin.',
+      },
+      {
+        emoji: '🚀',
+        title: 'Yüksek Performans',
+        text: 'Virtual DOM ile gereksiz güncellemelerden kurtulun.',
       },
     ],
   },
@@ -150,75 +165,50 @@ export const articleLesson1TR: ArticleSection[] = [
   {
     type: 'h2',
     id: 'first-app',
-    text: 'İlk React Uygulaması',
+    text: 'İlk React Uygulaması ve Giriş Noktası',
   },
   {
     type: 'p',
-    text: 'Modern projelerde giriş noktası genellikle main.tsx (veya main.jsx) dosyasıdır. createRoot ile kök DOM düğümüne bağlanır ve kök bileşen render edilir.',
-  },
-  {
-    type: 'p',
-    text: 'İlk render’da React, sanal ağacı gerçek DOM ile karşılaştırır; sonraki güncellemelerde sadece farklı olan düğümleri günceller. Bu yüzden giriş dosyanda kökü doğru seçmek (genelde #root) ve tek bir kök bileşenle başlamak önemlidir. Aşağıdaki örnekte sıra: modülleri içe aktar → App bileşenini tanımla → DOM köküne bağlan → ekrana bas.',
+    text: 'Bir React uygulamasının yolculuğu main.tsx dosyasından başlar. Burada React, tarayıcının gerçek DOM düğümüne (genellikle id\'si "root" olan bir div) tutunur ve uygulamanın en tepesindeki (root) bileşeni ekrana basar.',
   },
   {
     type: 'codeBlock',
-    title: 'TSX',
+    title: 'main.tsx',
     lang: 'tsx',
     code: FIRST_APP_TR,
     empathyOverrides: [
-      { line: 0, tr: 'Dosyanın amacını anlatır; çalışmaz.', en: 'Explains the file purpose; not executed.' },
-      { line: 1, tr: 'UI parçaları (JSX) için React çekirdeği.', en: 'React core for UI pieces (JSX).' },
-      { line: 2, tr: 'Tarayıcıdaki gerçek DOM’a React bağlar.', en: 'Connects React to the real browser DOM.' },
-      { line: 4, tr: 'Uygulamanın görünen ağacı buradan başlar.', en: 'Your visible UI tree starts here.' },
-      { line: 8, tr: 'HTML’deki #root düğümüne React kökü.', en: 'React root attached to #root in HTML.' },
-      { line: 9, tr: 'App’i ekrana bas — bundan sonra güncellemeler state ile gelir.', en: 'Paints App; further updates come from state.' },
+      { line: 0, tr: 'Dosyanın ne yaptığını açıklayan yorum satırı.', en: 'Comment explaining file purpose.' },
+      { line: 1, tr: 'React kütüphanesini içeri aktarıyoruz.', en: 'Importing React core.' },
+      { line: 2, tr: 'Tarayıcı DOM\'una erişmek için gerekli modül.', en: 'Module for DOM access.' },
+      { line: 4, tr: 'Uygulamanın ana kalbi olan App bileşeni.', en: 'Main App component.' },
+      { line: 8, tr: 'HTML içindeki #root elemanını yakalıyoruz.', en: 'Selecting #root in HTML.' },
+      { line: 9, tr: 'Uygulamayı bu kök eleman içine yerleştiriyoruz.', en: 'Rendering App into the root.' },
     ],
   },
   {
     type: 'callout',
     variant: 'info',
-    title: 'Bilgi',
-    text: 'React uygulamaları genellikle Vite veya Create React App ile oluşturulur. TypeScript kullanıyorsan dosya uzantısı .tsx olur; böylece JSX ile birlikte tip güvenliği elde edersin.',
-  },
-  {
-    type: 'h2',
-    id: 'props-example',
-    text: 'Props ile bileşen örneği',
-  },
-  {
-    type: 'p',
-    text: 'Props, üst bileşenden alt bileşene veri aktarır. Arayüzü parametreleştirir; aynı bileşeni farklı verilerle tekrar kullanmanı sağlar.',
-  },
-  {
-    type: 'codeBlock',
-    title: 'TSX',
-    lang: 'tsx',
-    code: PROPS_TR,
-  },
-  {
-    type: 'tryIt',
-    title: 'Kodla Deneyin',
-    subtitle: "React Nedir — tarayıcıda HTML/CSS/JS ile deneme (W3Schools tarzı 'Try it Yourself')",
-    initialDocument: LIVE_HTML_TR,
+    title: 'Biliyor muydunuz?',
+    text: 'React uygulamalarında kullanılan TSX uzantısı, TypeScript ve XML\'in birleşimidir. Bu sayede hem HTML yazar gibi UI tasarlayabilir hem de TypeScript\'in güçlü tip güvenliğinden yararlanabilirsiniz.',
   },
   {
     type: 'faq',
     items: [
       {
-        q: 'React bir framework müdür?',
-        a: 'Hayır, React bir kütüphanedir (library). Sadece kullanıcı arayüzü katmanına odaklanır. Yönlendirme (routing) veya veri yönetimi için ek kütüphaneler kullanılır.',
+        q: 'React öğrenmek için JavaScript şart mı?',
+        a: 'Kesinlikle evet! React aslında saf JavaScript üzerine inşa edilmiştir. Modern JavaScript (ES6+) özelliklerini (arrow functions, destructuring, modules) bilmek React yolculuğunuzu çok kolaylaştıracaktır.',
       },
       {
-        q: 'Öğrenmek için JavaScript bilmek şart mı?',
-        a: 'Kesinlikle! React, JavaScript üzerine kuruludur. Modern JavaScript (ES6+) özelliklerine hakim olmak React öğrenme sürecini çok hızlandırır.',
+        q: 'Neden bir kütüphane kullanıyoruz?',
+        a: 'Geleneksel yöntemlerle (Vanilla JS) karmaşık bir arayüzü yönetmek, veriler değiştikçe sayfayı elle güncellemek çok zordur ve hataya açıktır. React bu süreci otomatiğe bağlar.',
       },
     ],
   },
   {
     type: 'realLife',
-    emoji: '🍦',
-    concept: 'Bileşen (Component) Yapısı',
-    analogy: 'Bileşenleri dondurma dükkanındaki dondurma topları gibi düşünebilirsin. Her topun (bileşen) kendi aroması ve rengi vardır. Bir külahın (uygulama) üzerine farklı topları (bileşenleri) üst üste dizebilirsin. Külahın yapısı değişmeden sadece bir topu değiştirebilir veya ekleyebilirsin. İşte React bu dondurma toplarını yönetmeni sağlar!',
+    emoji: '🏢',
+    concept: 'Bileşen (Component) Mimarisi',
+    analogy: 'React bileşenlerini bir şirketteki departmanlar gibi düşünebilirsiniz. Muhasebe, Pazarlama ve Yazılım departmanları bağımsız çalışır ancak bir araya gelerek koca bir şirketi (Uygulama) oluştururlar. Eğer yazılım departmanına yeni bir bilgisayar alınırsa (State değişirse), sadece o departman güncellenir; tüm şirketi baştan kurmanız gerekmez!',
   },
 ];
 

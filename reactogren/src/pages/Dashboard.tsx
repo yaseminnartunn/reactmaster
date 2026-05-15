@@ -7,7 +7,7 @@ import { CurriculumChainMap } from '../components/CurriculumChainMap';
 import { getConceptMapBySlug } from '../data/visualMaps';
 import { Flashcard } from '../components/Flashcard';
 
-export const Dashboard: React.FC<{ onStart: () => void }> = ({ onStart }) => {
+export const Dashboard: React.FC<{ onStart: () => void; onPickProject: (id: string) => void }> = ({ onStart, onPickProject }) => {
   const { language, progress } = useApp();
 
   const stats = [
@@ -16,7 +16,25 @@ export const Dashboard: React.FC<{ onStart: () => void }> = ({ onStart }) => {
     { icon: <Star />, label: language === 'tr' ? 'Rozetler' : 'Badges', value: progress.badges.length },
   ];
 
+  const projects = [
+    { 
+      id: 'p1', 
+      title: language === 'tr' ? 'Dijital Kartvizit' : 'Digital Business Card', 
+      icon: '📇', 
+      desc: language === 'tr' ? 'Bileşenler ve Props ile ilk projen' : 'Your first project with Components & Props',
+      color: '#4f46e5'
+    },
+    { 
+      id: 'p2', 
+      title: language === 'tr' ? 'Renk Laboratuvarı' : 'Color Lab', 
+      icon: '🧪', 
+      desc: language === 'tr' ? 'State ve Event yönetimi ile interaktif lab' : 'Interactive lab with State & Events',
+      color: '#10b981'
+    }
+  ];
+
   const features = [
+// ... (rest of the features remain same)
     { 
       icon: <Code />, 
       title: language === 'tr' ? 'Canlı Kod Editörü' : 'Live Code Editor',
@@ -70,6 +88,29 @@ export const Dashboard: React.FC<{ onStart: () => void }> = ({ onStart }) => {
             </div>
           </motion.div>
         ))}
+      </section>
+
+      <section className="projects-section">
+        <div className="section-header">
+          <h2>{language === 'tr' ? 'Mini Uygulama Projeleri' : 'Mini App Projects'}</h2>
+          <p>{language === 'tr' ? 'Öğrendiklerini pratiğe dök.' : 'Put what you learned into practice.'}</p>
+        </div>
+        <div className="projects-grid">
+          {projects.map((proj, i) => (
+            <motion.div 
+              key={proj.id}
+              whileHover={{ y: -8 }}
+              className="project-dash-card glass-card"
+              onClick={() => onPickProject(proj.id)}
+            >
+              <div className="proj-dash-icon" style={{ background: proj.color }}>{proj.icon}</div>
+              <div className="proj-dash-content">
+                <h3>{proj.title}</h3>
+                <p>{proj.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       <section className="progress-section">
@@ -178,6 +219,33 @@ export const Dashboard: React.FC<{ onStart: () => void }> = ({ onStart }) => {
         .stat-info h3 { font-size: 1.25rem; }
         .stat-info p { color: var(--text-secondary); font-size: 0.82rem; }
 
+        .projects-section { margin-bottom: 4rem; }
+        .projects-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 1.5rem;
+        }
+        .project-dash-card {
+          display: flex;
+          align-items: center;
+          gap: 1.25rem;
+          padding: 1.5rem;
+          cursor: pointer;
+          border: 1px solid var(--border-color);
+        }
+        .proj-dash-icon {
+          width: 60px;
+          height: 60px;
+          border-radius: 1rem;
+          display: grid;
+          place-items: center;
+          font-size: 1.5rem;
+          flex-shrink: 0;
+        }
+        .proj-dash-content h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .proj-dash-content p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+
+        .progress-section { margin-bottom: 4rem; }
         .section-header { margin-bottom: 2rem; }
         .badges-grid {
           display: flex;

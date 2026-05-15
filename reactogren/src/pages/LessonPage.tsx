@@ -432,8 +432,9 @@ export const LessonPage: React.FC<LessonPageProps> = ({
           box-shadow: var(--shadow);
         }
         .content-header .lesson-title {
-          font-size: 2.25rem;
-          margin: 0.5rem 0 1rem;
+          font-size: 2.75rem;
+          margin: 0.75rem 0 1.25rem;
+          font-weight: 800;
         }
         .difficulty-badge {
           background: var(--bg-tertiary);
@@ -445,9 +446,10 @@ export const LessonPage: React.FC<LessonPageProps> = ({
           letter-spacing: 0.05em;
         }
         .description {
-          font-size: 1.2rem;
+          font-size: 1.4rem;
           color: var(--text-secondary);
-          line-height: 1.6;
+          line-height: 1.7;
+          margin-bottom: 1.5rem;
         }
         .visual-stack {
           display: flex;
@@ -473,17 +475,23 @@ export const LessonPage: React.FC<LessonPageProps> = ({
           background: rgba(79, 70, 229, 0.05);
           transform: translateY(-2px);
         }
-        .quiz-q-text { margin-bottom: 1.5rem; }
+        .quiz-q-text { margin-bottom: 2rem; font-size: 1.6rem; font-weight: 700; color: var(--text-primary); }
         .options { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
         .option-btn {
-          padding: 1.25rem;
-          border: 1px solid var(--border-color);
-          border-radius: 0.75rem;
+          padding: 1.5rem;
+          border: 2px solid var(--border-color);
+          border-radius: 1rem;
           text-align: left;
-          background: var(--bg-primary);
-          font-size: 1rem;
-          font-weight: 500;
+          background: var(--bg-secondary);
+          color: var(--text-primary);
+          font-size: 1.25rem;
+          font-weight: 600;
           transition: all 0.2s;
+          width: 100%;
+        }
+        .option-btn:hover:not(:disabled) {
+          border-color: var(--accent-primary);
+          background: var(--bg-tertiary);
         }
         .option-btn.selected {
           border-color: var(--accent-primary);
@@ -491,8 +499,10 @@ export const LessonPage: React.FC<LessonPageProps> = ({
           color: var(--accent-primary);
         }
         .quiz-feedback { padding: 1.5rem; border-radius: 0.75rem; }
-        .quiz-feedback.success { background: rgba(16, 185, 129, 0.1); color: #065f46; }
-        .quiz-feedback.error { background: rgba(239, 68, 68, 0.1); color: #991b1b; }
+        .quiz-feedback.success { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .quiz-feedback.error { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+        [data-theme='dark'] .quiz-feedback.success { color: #34d399; }
+        [data-theme='dark'] .quiz-feedback.error { color: #f87171; }
         .feedback-status { font-weight: 800; font-size: 1.1rem; margin-bottom: 0.5rem; }
         .feedback-btns { display: flex; gap: 1rem; margin-top: 1.5rem; }
         

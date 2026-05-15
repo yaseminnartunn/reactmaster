@@ -78,6 +78,10 @@ const MainApp: React.FC = () => {
                   setCurrentView('lesson');
                   setCurrentLessonId(lessons[0].id);
                 }}
+                onPickProject={(id) => {
+                  setCurrentView('lesson');
+                  setCurrentLessonId(id);
+                }}
               />
             ) : currentView === 'lesson' ? (
               <LessonPage

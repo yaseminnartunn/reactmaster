@@ -4,6 +4,8 @@ import { articleLesson2EN, articleLesson2TR } from './articleLesson2';
 import { articleLesson3EN, articleLesson3TR } from './articleLesson3';
 import { articleLesson4EN, articleLesson4TR } from './articleLesson4';
 import { articleLesson5EN, articleLesson5TR } from './articleLesson5';
+import { projectDigitalCardEN, projectDigitalCardTR } from './projectDigitalCard';
+import { projectColorLabEN, projectColorLabTR } from './projectColorLab';
 
 export const lessons: Lesson[] = [
   {
@@ -231,7 +233,7 @@ export const lessons: Lesson[] = [
       codeExample: 'useEffect(() => {\n  console.log("Component mounted");\n  return () => console.log("Component unmounted");\n}, []);',
       quiz: [{ id: 'q5-1-en', question: 'What is the purpose of the return function inside useEffect?', options: ['Saves data', 'Performs cleanup', 'Refreshes page', 'Throws error'], correctAnswer: 1, explanation: 'The return function inside useEffect is used for cleanup when the component unmounts or before the effect runs again.', hints: { tr: ['Abonelikleri veya zamanlayıcıları kapatmak için kullanılır.', 'Unmount veya yeniden çalışmadan hemen önce çalışır.', '“Cleanup / temizlik” anahtar kelimesi doğru şıkta.'], en: ['Used to unsubscribe timers/listeners.', 'Runs on unmount or before the effect re-runs.', 'Look for “cleanup” wording.'] } }]
     }
-  }
+  },
 ];
 
 
@@ -253,24 +255,160 @@ const titlesEN = [
   'Performance Optimization', 'React Testing', 'React Deployment'
 ];
 
+const detailedDescriptionsTR: Record<string, string> = {
+  'Event Yönetimi': 'Kullanıcı etkileşimlerini (tıklama, yazma, form gönderme) yakalamak ve işlemek. React\'te eventler camelCase ile yazılır ve doğrudan JavaScript fonksiyonları atanır.',
+  'Conditional Rendering': 'Belirli durumlara (if/else, ternary operator) göre farklı UI parçalarını ekrana basma teknikleri. && operatörü ve mantıksal sorguların kullanımı.',
+  'Lists ve Keys': 'Dizilerdeki verileri map() fonksiyonu ile listelemek ve React\'in performans için her öğeye benzersiz bir "key" propu istemesi.',
+  'Formlar ve Controlled Components': 'Input değerlerini React state\'i ile senkronize tutmak. Form verilerinin tek bir doğrudan (single source of truth) yönetilmesi.',
+  'State Lifting': 'Aynı veriye ihtiyaç duyan iki alt bileşenin ortak verisini en yakın ortak üst bileşene taşıma prensibi.',
+  'useContext Hook': 'Prop drilling (propsları en alt katmana kadar elle taşıma) sorununu çözmek için veriyi global bir katmandan tüm bileşenlere ulaştırma.',
+  'useReducer Hook': 'Karmaşık state mantığını yönetmek için Redux benzeri bir yapı sunar. State değişimlerini "dispatch" ve "action" kavramları ile kontrol eder.',
+  'useMemo ve useCallback': 'Gereksiz render işlemlerini engellemek için değerleri ve fonksiyonları hafızaya alma (memoization) teknikleri.',
+  'useRef Hook': 'DOM elementlerine doğrudan erişmek veya renderlar arasında değişmeyen fakat renderı tetiklemeyen değerleri saklamak.',
+  'Custom Hooks': 'Bileşenler arası mantıksal kodları (logic) ayırıp kendi "use" ile başlayan fonksiyonlarımızı yazarak kodu temizleme.',
+  'Fragments': 'DOM\'a ekstra düğüm eklemeden birden fazla öğeyi gruplamak için kullanılan <></> veya <Fragment> yapısı.',
+  'Portals': 'Bileşenleri kendi DOM hiyerarşisinin dışındaki (örneğin body\'nin en sonuna) bir yere render etme tekniği.',
+  'Error Boundaries': 'Bir bileşen ağacında hata oluştuğunda tüm uygulamanın çökmesini engelleyip kullanıcıya hata mesajı gösteren özel bileşenler.',
+  'Higher-Order Components': 'Bir bileşeni alıp yeni bir bileşen döndüren, kod tekrarını azaltan ileri seviye bir desen.',
+  'Render Props': 'Bileşenler arası kod paylaşımı için kullanılan, prop olarak bir fonksiyon geçirme tekniği.',
+  'Context API Detayları': 'Context\'in sadece basit veriler için değil, uygulama genelindeki tema, kullanıcı oturumu gibi kritik veriler için derinlemesine kullanımı.',
+  'React Router': 'Tek sayfalı uygulamalarda (SPA) sayfalar arası geçişi, URL yönetimini ve dinamik rotaları yönetmek.',
+  'Veri Çekme (Fetch)': 'useEffect içinde API çağrıları yapmak, yüklenme (loading) ve hata (error) durumlarını state ile yönetmek.',
+  'Performans Optimizasyonu': 'React.memo, windowing, lazy loading gibi tekniklerle uygulamanın hızını ve tepki süresini artırma yöntemleri.',
+  'React Testing': 'Jest ve React Testing Library kullanarak bileşenlerin doğru çalıştığını otomatik testlerle doğrulama.',
+  'React Deployment': 'Hazırlanan React uygulamasını Vercel, Netlify veya GitHub Pages gibi platformlarda canlıya alma süreci.'
+};
+
+const detailedDescriptionsEN: Record<string, string> = {
+  'Event Handling': 'Capturing and processing user interactions like clicks, typing, and form submissions. Events in React are camelCased and assigned directly as JS functions.',
+  'Conditional Rendering': 'Techniques to render different UI parts based on specific conditions (if/else, ternary). Using the && operator and logical queries.',
+  'Lists and Keys': 'Rendering data from arrays using map() and React\'s requirement of a unique "key" prop for each item to ensure performance.',
+  'Forms and Controlled Components': 'Keeping input values synchronized with React state. Managing form data from a single source of truth.',
+  'Lifting State Up': 'The principle of moving shared state between two sibling components to their closest common ancestor.',
+  'useContext Hook': 'Solving prop drilling issues by making data available through a global layer accessible to all components.',
+  'useReducer Hook': 'Provides a Redux-like structure for managing complex state logic. Controls state changes via "dispatch" and "action" concepts.',
+  'useMemo and useCallback': 'Memoization techniques to cache values and functions to prevent unnecessary re-renders.',
+  'useRef Hook': 'Direct access to DOM elements or storing values that persist across renders but don\'t trigger a new render.',
+  'Custom Hooks': 'Extracting shared logic into reusable functions starting with "use" to keep the codebase clean and modular.',
+'Fragments': 'The <></> or <Fragment> syntax used to group multiple elements without adding extra nodes to the DOM.',
+  'Portals': 'A technique to render components into a DOM node that exists outside the hierarchy of the parent component.',
+  'Error Boundaries': 'Special components that catch JavaScript errors anywhere in their child component tree and display a fallback UI.',
+  'Higher-Order Components': 'An advanced pattern that takes a component and returns a new component, reducing code duplication.',
+  'Render Props': 'A technique for sharing code between components using a prop whose value is a function.',
+  'Context API in Depth': 'Deep dive into using Context for critical application-wide data like themes, user sessions, and global state.',
+  'React Router': 'Managing page transitions, URL parameters, and dynamic routing in Single Page Applications (SPA).',
+  'Data Fetching': 'Making API calls inside useEffect and managing loading and error states using React state.',
+  'Performance Optimization': 'Methods to boost app speed using React.memo, windowing, lazy loading, and other advanced techniques.',
+  'React Testing': 'Verifying component correctness using automated tests with Jest and React Testing Library.',
+  'React Deployment': 'The process of shipping your React application to production using platforms like Vercel, Netlify, or GitHub Pages.'
+};
+
 titlesTR.forEach((title, i) => {
+  const descTR = detailedDescriptionsTR[title] || `${title} konusunun detaylı anlatımı.`;
+  const titleEN = titlesEN[i];
+  const descEN = detailedDescriptionsEN[titleEN] || `Detailed explanation of ${titleEN}.`;
+  
+  // Create a unique live sandbox content for each lesson
+  const getLiveHTML = (t: string) => {
+    const color = i % 2 === 0 ? '#4f46e5' : '#10b981';
+    const bg = i % 2 === 0 ? '#f0f9ff' : '#f0fdf4';
+    return `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; padding: 25px; background: ${bg}; display: flex; justify-content: center; }
+    .lab-card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 6px solid ${color}; max-width: 400px; }
+    h2 { color: ${color}; margin-top: 0; font-size: 1.4rem; }
+    .btn { background: ${color}; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-top: 15px; }
+    #result { margin-top: 15px; font-weight: 700; color: #334155; padding: 10px; background: #f8fafc; border-radius: 6px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="lab-card">
+    <h2>${t} Laboratuvarı 🧪</h2>
+    <p>Bu alan ${t} kavramını canlı ortamda test etmen için hazırlandı.</p>
+    <button class="btn" onclick="document.getElementById('result').style.display='block'; document.getElementById('result').textContent='Aksiyon tetiklendi: ${t} simüle ediliyor...'">
+      Konuyu Test Et
+    </button>
+    <div id="result"></div>
+  </div>
+</body>
+</html>`;
+  };
+
   lessons.push({
     id: `l${i + 6}`,
     slug: titlesEN[i].toLowerCase().replace(/ /g, '-'),
     difficulty: i < 5 ? 'beginner' : i < 15 ? 'intermediate' : 'advanced',
     tr: {
       title,
-      description: `${title} konusunun detaylı anlatımı.`,
-      content: `${title} React\'in en önemli konularından biridir. Bu bölümde temelleri ve ileri seviye kullanımları öğreneceğiz.`,
-      codeExample: `// ${title} örneği\nfunction Example() {\n  return <div>{/* Kod buraya */}</div>;\n}`,
-      quiz: [{ id: `q${i+6}-1`, question: `${title} nedir?`, options: ['Bir kütüphane', 'Bir React özelliği', 'Bir CSS aracı', 'Bir veri tabanı'], correctAnswer: 1, explanation: 'Bu bir React özelliğidir.' }]
+      description: descTR,
+      article: [
+        { type: 'h2', text: `${title} Hakkında Her Şey` },
+        { type: 'p', text: `${title}, React geliştirme sürecinde ${i < 10 ? 'temel' : 'ileri seviye'} bir öneme sahiptir. ${descTR}` },
+        { type: 'callout', variant: 'info', title: 'Neden Önemli?', text: `${title} konusuna hakim olmak, uygulamanızın ${i % 3 === 0 ? 'performansını' : i % 3 === 1 ? 'okunabilirliğini' : 'ölçeklenebilirliğini'} doğrudan artırır.` },
+        { type: 'tryIt', title: `${title} Deneyimi`, subtitle: 'Canlı sandbox alanında pratik yap.', initialDocument: getLiveHTML(title) }
+      ],
+      content: `${title}, modern React geliştirme sürecinde hayati bir öneme sahiptir. Bu bölümde ${title} kavramını derinlemesine inceleyecek, pratik kullanım örneklerini görecek ve gerçek hayat senaryolarında nasıl uygulandığını öğreneceğiz.`,
+      codeExample: `// ${title} örneği\nimport React from 'react';\n\nfunction ${titleEN.replace(/ /g, '')}Feature() {\n  return <div>${title} özelliği aktif!</div>;\n}`,
+      quiz: [{ id: `q${i+6}-1`, question: `${title} kullanımı neden önemlidir?`, options: ['Daha hızlı yazmak için', 'Kodun okunabilirliğini ve performansını artırmak için', 'Sadece CSS için', 'Veri tabanı bağlantısı için'], correctAnswer: 1, explanation: `${title} kullanımı sayesinde kodumuz daha modüler, performanslı ve bakımı kolay bir hale gelir.` }]
     },
     en: {
-      title: titlesEN[i],
-      description: `Detailed explanation of ${titlesEN[i]}.`,
-      content: `${titlesEN[i]} is one of the most important topics in React. In this section, we will learn the basics and advanced usage.`,
-      codeExample: `// ${titlesEN[i]} example\nfunction Example() {\n  return <div>{/* Code here */}</div>;\n}`,
-      quiz: [{ id: `q${i+6}-1-en`, question: `What is ${titlesEN[i]}?`, options: ['A library', 'A React feature', 'A CSS tool', 'A database'], correctAnswer: 1, explanation: 'This is a React feature.' }]
+      title: titleEN,
+      description: descEN,
+      article: [
+        { type: 'h2', text: `All About ${titleEN}` },
+        { type: 'p', text: `${titleEN} is a ${i < 10 ? 'fundamental' : 'advanced'} concept in React. ${descEN}` },
+        { type: 'tryIt', title: `${titleEN} Experience`, subtitle: 'Practice in the live sandbox.', initialDocument: getLiveHTML(titleEN) }
+      ],
+      content: `${titleEN} is vital in modern React development. In this section, we will examine the concept of ${titleEN} in depth and see how it works in practice.`,
+      codeExample: `// ${titleEN} example\nimport React from 'react';\n\nfunction ${titleEN.replace(/ /g, '')}Feature() {\n  return <div>${titleEN} feature enabled!</div>;\n}`,
+      quiz: [{ id: `q${i+6}-1-en`, question: `Why is ${titleEN} usage important?`, options: ['To write faster', 'To improve code readability and performance', 'Only for CSS', 'For database connection'], correctAnswer: 1, explanation: `Using ${titleEN} makes our code more modular, performant, and easier to maintain.` }]
     }
   });
 });
+
+lessons.push(
+  {
+    id: 'p1',
+    slug: 'mini-project-1',
+    difficulty: 'beginner',
+    tr: {
+      title: 'Proje: Dijital Kartvizit',
+      description: 'Bileşenler ve Props kullanarak ilk projenizi geliştirin.',
+      article: projectDigitalCardTR,
+      content: 'Bu projede öğrendiğimiz temel kavramları (Components, Props) kullanarak gerçek bir uygulama geliştiriyoruz.',
+      codeExample: '// ProfileCard örneği\n<ProfileCard name="Yasemin" title="Developer" />',
+      quiz: [{ id: 'pq1-1', question: 'Birden fazla kişiye kart oluşturmak için ne yapmalıyız?', options: ['Yeni dosya açmak', 'Aynı bileşeni farklı propslarla çağırmak', 'CSS dosyasını kopyalamak', 'React\'i baştan kurmak'], correctAnswer: 1, explanation: 'Bileşen tabanlı mimarinin temel amacı aynı yapıyı farklı verilerle tekrar kullanmaktır.' }]
+    },
+    en: {
+      title: 'Project: Digital Card',
+      description: 'Build your first project using Components and Props.',
+      article: projectDigitalCardEN,
+      content: 'Let\'s build a real application using the core concepts we\'ve learned.',
+      codeExample: '// ProfileCard example\n<ProfileCard name="Jane" title="Developer" />',
+      quiz: [{ id: 'pq1-1-en', question: 'How do we create cards for multiple people?', options: ['Create new files', 'Call the same component with different props', 'Copy CSS files', 'Reinstall React'], correctAnswer: 1, explanation: 'The main goal of component-based architecture is to reuse the same structure with different data.' }]
+    }
+  },
+  {
+    id: 'p2',
+    slug: 'mini-project-2',
+    difficulty: 'beginner',
+    tr: {
+      title: 'Proje: Renk Laboratuvarı',
+      description: 'State ve Event yönetimi ile interaktif bir lab yapın.',
+      article: projectColorLabTR,
+      content: 'State (durum) ve onClick gibi eventleri kullanarak kullanıcıyla etkileşime giren bir uygulama geliştiriyoruz.',
+      codeExample: 'const [color, setColor] = useState("red");',
+      quiz: [{ id: 'pq2-1', question: 'State güncellendiğinde React ne yapar?', options: ['Sayfayı yeniler', 'Bileşeni tekrar render eder', 'Hiçbir şey yapmaz', 'Hata verir'], correctAnswer: 1, explanation: 'State her değiştiğinde React ilgili bileşeni otomatik olarak tekrar render ederek UI\'yı günceller.' }]
+    },
+    en: {
+      title: 'Project: Color Lab',
+      description: 'Build an interactive lab with State and Event management.',
+      article: projectColorLabEN,
+      content: 'Develop an app that interacts with the user using State and events like onClick.',
+      codeExample: 'const [color, setColor] = useState("red");',
+      quiz: [{ id: 'pq2-1-en', question: 'What does React do when state updates?', options: ['Refreshes page', 'Re-renders the component', 'Does nothing', 'Throws error'], correctAnswer: 1, explanation: 'Whenever state changes, React automatically re-renders the relevant component to update the UI.' }]
+    }
+  }
+);

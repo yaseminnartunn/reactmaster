@@ -31,8 +31,9 @@ export const LiveCodePlayground: React.FC<LiveCodePlaygroundProps> = ({
   initialDocument,
   language,
 }) => {
-  const [src, setSrc] = useState(initialDocument);
+  const [src, setSrc] = useState('');
   const [editor, setEditor] = useState(initialDocument);
+  const [hasRun, setHasRun] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
   const [copied, setCopied] = useState(false);
   const [fs, setFs] = useState(false);
@@ -60,6 +61,10 @@ export const LiveCodePlayground: React.FC<LiveCodePlaygroundProps> = ({
   useEffect(() => {
     setLineIdx(0);
     setLinePlay(false);
+    setEditor(initialDocument);
+    setSrc('');
+    setHasRun(false);
+    setPreviewKey((k) => k + 1);
   }, [initialDocument]);
 
   const L = language === 'tr'
@@ -77,6 +82,7 @@ export const LiveCodePlayground: React.FC<LiveCodePlaygroundProps> = ({
         senior: 'Senior',
         lineTour: 'Satır turu',
         lineStop: 'Durdur',
+        clickToRun: 'Kodunuzu çalıştırmak için "Çalıştır" butonuna basın.',
       }
     : {
         run: 'Run',
@@ -92,16 +98,12 @@ export const LiveCodePlayground: React.FC<LiveCodePlaygroundProps> = ({
         senior: 'Senior',
         lineTour: 'Line tour',
         lineStop: 'Stop',
+        clickToRun: 'Press "Run" to see the output.',
       };
-
-  useEffect(() => {
-    setEditor(initialDocument);
-    setSrc(initialDocument);
-    setPreviewKey((k) => k + 1);
-  }, [initialDocument]);
 
   const run = useCallback(() => {
     setSrc(editor);
+    setHasRun(true);
     setPreviewKey((k) => k + 1);
   }, [editor]);
 
@@ -117,7 +119,8 @@ export const LiveCodePlayground: React.FC<LiveCodePlaygroundProps> = ({
 
   const reset = () => {
     setEditor(initialDocument);
-    setSrc(initialDocument);
+    setSrc('');
+    setHasRun(false);
     setPreviewKey((k) => k + 1);
   };
 
@@ -293,8 +296,19 @@ export const LiveCodePlayground: React.FC<LiveCodePlaygroundProps> = ({
           )}
           <div style={{ padding: '4px 10px', fontSize: 11, color: 'var(--text-secondary)', background: 'var(--bg-tertiary)' }}>{L.tabSpaces}</div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', background: '#fff' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', background: '#fff', position: 'relative' }}>
           <div style={{ padding: '6px 10px', fontSize: 12, fontWeight: 600, color: '#334155', background: '#f1f5f9' }}>{L.preview}</div>
+          {!hasRun && (
+            <div style={{ 
+              position: 'absolute', 
+              top: 30, left: 0, right: 0, bottom: 0, 
+              display: 'flex', alignItems: 'center', justifyContent: 'center', 
+              padding: 20, textAlign: 'center', color: '#64748b', fontSize: 14,
+              background: '#fff', zIndex: 5
+            }}>
+              {L.clickToRun}
+            </div>
+          )}
           <iframe
             key={previewKey}
             title={L.preview}

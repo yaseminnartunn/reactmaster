@@ -207,25 +207,28 @@ export const ArticleBody: React.FC<ArticleBodyProps> = ({ sections, language }) 
       <style>{`
         .w3-article {
           max-width: 900px;
-          font-size: 1.1rem;
-          line-height: 1.7;
+          font-size: 1.3rem;
+          line-height: 1.8;
           color: var(--text-primary);
         }
         .w3-h2 {
-          font-size: 1.75rem;
-          margin: 3rem 0 1.25rem;
+          font-size: 2.2rem;
+          margin: 3.5rem 0 1.5rem;
           scroll-margin-top: 100px;
           color: var(--accent-primary);
           border-bottom: 2px solid var(--border-color);
-          padding-bottom: 0.5rem;
+          padding-bottom: 0.75rem;
+          font-weight: 800;
         }
         .w3-h3 {
-          font-size: 1.4rem;
-          margin: 2rem 0 1rem;
+          font-size: 1.7rem;
+          margin: 2.5rem 0 1.25rem;
+          font-weight: 700;
         }
         .w3-p {
-          margin: 1.25rem 0;
+          margin: 1.5rem 0;
           color: var(--text-primary);
+          font-size: 1.3rem;
         }
         .w3-list {
           margin: 1rem 0 1.5rem 1.5rem;
@@ -272,8 +275,8 @@ export const ArticleBody: React.FC<ArticleBodyProps> = ({ sections, language }) 
         .faq-main-title { margin: 0; font-size: 1.3rem; color: var(--accent-secondary); }
         .faq-list { display: flex; flex-direction: column; gap: 1.25rem; }
         .faq-item { background: var(--bg-tertiary); padding: 1rem; border-radius: 0.75rem; }
-        .faq-q { font-weight: 700; margin-bottom: 0.5rem; display: flex; gap: 0.75rem; align-items: flex-start; }
-        .faq-a { color: var(--text-secondary); font-size: 1rem; display: flex; gap: 0.75rem; align-items: flex-start; }
+        .faq-q { font-weight: 700; margin-bottom: 0.75rem; display: flex; gap: 0.75rem; align-items: flex-start; font-size: 1.25rem; }
+        .faq-a { color: var(--text-secondary); font-size: 1.15rem; display: flex; gap: 0.75rem; align-items: flex-start; }
         .q-badge, .a-badge { 
           flex-shrink: 0;
           width: 24px; height: 24px; 
@@ -294,8 +297,8 @@ export const ArticleBody: React.FC<ArticleBodyProps> = ({ sections, language }) 
         .analogy-icon { font-size: 2.5rem; }
         .analogy-meta { display: flex; flex-direction: column; }
         .analogy-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--accent-tertiary); letter-spacing: 0.05em; }
-        .analogy-concept { margin: 0; font-size: 1.3rem; }
-        .analogy-text { font-style: italic; color: var(--text-secondary); margin: 0; }
+        .analogy-concept { margin: 0; font-size: 1.5rem; font-weight: 700; }
+        .analogy-text { font-style: italic; color: var(--text-secondary); margin: 0; font-size: 1.25rem; line-height: 1.6; }
 
         .w3-example-wrap {
           margin: 2.5rem 0;
@@ -328,8 +331,8 @@ export const ArticleBody: React.FC<ArticleBodyProps> = ({ sections, language }) 
           border-left: 5px solid #64748b;
           background: var(--bg-tertiary);
         }
-        .w3-callout strong { display: block; margin-bottom: 0.5rem; font-size: 1.1rem; }
-        .w3-callout p { margin: 0; font-size: 1.05rem; color: var(--text-secondary); }
+        .w3-callout strong { display: block; margin-bottom: 0.75rem; font-size: 1.4rem; font-weight: 800; }
+        .w3-callout p { margin: 0; font-size: 1.25rem; color: var(--text-secondary); line-height: 1.6; }
         .callout-info { border-left-color: var(--accent-secondary); }
         .callout-tip { border-left-color: var(--accent-tertiary); }
         .callout-warn { border-left-color: #f59e0b; }
